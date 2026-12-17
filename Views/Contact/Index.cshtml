@@ -1,0 +1,36 @@
+@model ContactMessage
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<section class="page-head">
+    <h1>Contact</h1>
+    <p class="lead">
+        Send a message below, or write to
+        <a href="mailto:@Profile.Value.Email">@Profile.Value.Email</a>.
+    </p>
+</section>
+
+<form asp-action="Index" method="post">
+    <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+    <div class="field">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" maxlength="100" required autocomplete="name" />
+        <span asp-validation-for="Name" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" maxlength="200" required autocomplete="email" />
+        <span asp-validation-for="Email" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Message"></label>
+        <textarea asp-for="Message" rows="7" maxlength="2000" required></textarea>
+        <span asp-validation-for="Message" class="field-error"></span>
+    </div>
+
+    <p class="actions"><button type="submit" class="btn">Send message</button></p>
+</form>

@@ -1,0 +1,29 @@
+@model List<ContactMessage>
+@{
+    ViewData["Title"] = "Messages";
+}
+
+<section class="page-head">
+    <h1>Messages</h1>
+</section>
+
+@if (Model.Count == 0)
+{
+    <p class="empty">No messages yet.</p>
+}
+else
+{
+    <ul class="messages">
+        @foreach (var message in Model)
+        {
+            <li>
+                <p class="message-from">
+                    <strong>@message.Name</strong>
+                    <a href="mailto:@message.Email">@message.Email</a>
+                    <span class="muted">@message.SentDate.ToString("yyyy-MM-dd HH:mm") UTC</span>
+                </p>
+                <p class="message-body">@message.Message</p>
+            </li>
+        }
+    </ul>
+}

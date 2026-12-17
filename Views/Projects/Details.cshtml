@@ -1,0 +1,76 @@
+@model Project
+@{
+    ViewData["Title"] = Model.Title;
+
+    // Description: paragraphs are separated by a blank line. Takeaways: one per line.
+    var paragraphs = Model.Description.Replace("\r\n", "\n")
+        .Split("\n\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var takeaways = (Model.HighlightNotes ?? "")
+        .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var isAdmin = User.Identity?.IsAuthenticated == true;
+}
+
+<p class="back"><a asp-controller="Home" asp-action="Index" asp-route-category="@Model.Category">All @Model.Category projects</a></p>
+
+<header class="page-head">
+    <h1>@Model.Title</h1>
+    <p class="lead">@Model.Summary</p>
+
+    <p class="actions">
+        @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl))
+        {
+            <a class="btn" href="@Model.GitHubUrl" target="_blank" rel="noopener noreferrer">View source</a>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.LiveDemoUrl))
+        {
+            <a class="btn btn-quiet" href="@Model.LiveDemoUrl" target="_blank" rel="noopener noreferrer">Open live demo</a>
+        }
+        @if (isAdmin)
+        {
+            <a class="btn btn-quiet" asp-action="Edit" asp-route-id="@Model.Id">Edit project</a>
+        }
+    </p>
+</header>
+
+<div class="case">
+    <section class="case-row">
+        <h2>What it does</h2>
+        <div class="prose">
+            @foreach (var paragraph in paragraphs)
+            {
+                <p>@paragraph</p>
+            }
+        </div>
+    </section>
+
+    <section class="case-row">
+        <h2>How it's built</h2>
+        <ul class="stack">
+            @foreach (var tech in Model.TechStackList)
+            {
+                <li>@tech</li>
+            }
+        </ul>
+    </section>
+
+    @if (takeaways.Length > 0)
+    {
+        <section class="case-row">
+            <h2>Key takeaways</h2>
+            <ul class="notes">
+                @foreach (var note in takeaways)
+                {
+                    <li>@note</li>
+                }
+            </ul>
+        </section>
+    }
+
+    <section class="case-row">
+        <h2>Details</h2>
+        <dl class="facts">
+            <div><dt>Category</dt><dd>@Model.Category</dd></div>
+            <div><dt>Added</dt><dd>@Model.CreatedDate.ToString("MMMM yyyy")</dd></div>
+        </dl>
+    </section>
+</div>

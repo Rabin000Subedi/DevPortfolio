@@ -1,0 +1,16 @@
+@model Project
+@{
+    ViewData["Title"] = "Delete project";
+}
+
+<section class="page-head">
+    <h1>Delete "@Model.Title"?</h1>
+    <p class="lead">This removes the project from your portfolio. It cannot be undone.</p>
+</section>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <p class="actions">
+        <button type="submit" class="btn btn-danger">Delete project</button>
+        <a class="btn btn-quiet" asp-action="Manage">Keep it</a>
+    </p>
+</form>

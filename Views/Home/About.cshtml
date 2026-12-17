@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<section class="page-head">
+    <h1>About</h1>
+</section>
+
+<div class="case">
+    <section class="case-row">
+        <h2>Background</h2>
+        <div class="prose">
+            <p>
+                I'm a [junior developer / student] studying BCS at IIMS College, Naxal.
+                I got into .NET because I wanted to build practical, real-world web applications in C# and prepare for software engineering roles where clean architecture and readable code matter.
+                I like projects where I can follow a request from the browser through a controller and a
+                service to the database, and explain every step along the way.
+            </p>
+            <p>
+                Most of what I've built so far is small: CRUD web apps, a REST API and a few command-line tools.
+                I care about code that another person can read in one sitting.
+            </p>
+        </div>
+    </section>
+
+    <section class="case-row">
+        <h2>Skills</h2>
+        <dl class="skills">
+            <div><dt>Languages</dt><dd>C#, SQL, Java</dd></div>
+            <div><dt>Web</dt><dd>ASP.NET Core MVC, Razor views, Web API, dependency injection, cookie authentication</dd></div>
+            <div><dt>Data</dt><dd>Entity Framework Core, migrations, LINQ, MySQL</dd></div>
+            <div><dt>Practices</dt><dd>async/await, service layer, model validation, Git and GitHub</dd></div>
+            <div><dt>Learning next</dt><dd>Unit testing with xUnit, Docker, deploying to a cloud host</dd></div>
+        </dl>
+    </section>
+
+    <section class="case-row">
+        <h2>This site</h2>
+        <div class="prose">
+            <p>
+                This portfolio is a project too. Projects live in a MySQL table, are read through a
+                <code>ProjectService</code>, and are managed from a password-protected admin area, so adding
+                a project never means editing HTML.
+            </p>
+            <p><a href="@Profile.Value.GitHubUrl" target="_blank" rel="noopener noreferrer">Read the source on GitHub</a></p>
+        </div>
+    </section>
+</div>

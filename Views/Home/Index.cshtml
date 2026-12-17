@@ -1,0 +1,68 @@
+@model PortfolioViewModel
+@{
+    ViewData["Title"] = "Work";
+    var selected = Model.SelectedCategory;
+    var isAdmin = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="intro">
+    <h1 class="intro-lead">@Profile.Value.Headline</h1>
+    <p class="intro-sub">@Profile.Value.Availability</p>
+</section>
+
+<section aria-labelledby="work-title">
+    <div class="work-head">
+        <h2 id="work-title">Projects</h2>
+
+        <nav class="filters" aria-label="Filter projects by category">
+            <a class="chip" asp-action="Index" data-category=""
+               aria-current="@(selected == null ? "true" : null)">All <span class="chip-count">@Model.Projects.Count</span></a>
+
+            @foreach (var category in Model.Categories)
+            {
+                <a class="chip" asp-action="Index" asp-route-category="@category.Name" data-category="@category.Name"
+                   aria-current="@(selected == category.Name ? "true" : null)">@category.Name <span class="chip-count">@category.Count</span></a>
+            }
+        </nav>
+    </div>
+
+    <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+    @if (Model.Projects.Count == 0)
+    {
+        <p class="empty">
+            No projects yet.
+            @if (isAdmin)
+            {
+                <a asp-controller="Projects" asp-action="Create">Add your first project.</a>
+            }
+            else
+            {
+                <text>Check back soon.</text>
+            }
+        </p>
+    }
+    else
+    {
+        <ul class="ledger">
+            @foreach (var project in Model.Projects)
+            {
+                var visible = selected == null || project.Category == selected;
+
+                <li class="project" data-category="@project.Category" hidden="@(!visible)">
+                    <a class="project-link" asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id">
+                        <span class="project-meta">
+                            <span class="project-year">@project.CreatedDate.Year</span>
+                            <span class="project-cat">@project.Category</span>
+                        </span>
+                        <span class="project-body">
+                            <h3 class="project-title"><span class="mark">@project.Title</span></h3>
+                            <p class="project-summary">@project.Summary</p>
+                            <p class="project-stack">@string.Join(", ", project.TechStackList)</p>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+</section>

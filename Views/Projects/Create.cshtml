@@ -1,0 +1,16 @@
+@model Project
+@{
+    ViewData["Title"] = "Add project";
+}
+
+<section class="page-head">
+    <h1>Add project</h1>
+</section>
+
+<form asp-action="Create" method="post">
+    <partial name="_ProjectForm" model="Model" />
+    <p class="actions">
+        <button type="submit" class="btn">Add project</button>
+        <a class="btn btn-quiet" asp-action="Manage">Cancel</a>
+    </p>
+</form>

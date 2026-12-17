@@ -1,0 +1,28 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Admin sign in";
+}
+
+<section class="page-head">
+    <h1>Admin sign in</h1>
+    <p class="lead">Only the site owner needs this. It unlocks project management.</p>
+</section>
+
+<form asp-action="Login" method="post">
+    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+    <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+    <div class="field">
+        <label asp-for="Username"></label>
+        <input asp-for="Username" autocomplete="username" required />
+        <span asp-validation-for="Username" class="field-error"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" autocomplete="current-password" required />
+        <span asp-validation-for="Password" class="field-error"></span>
+    </div>
+
+    <p class="actions"><button type="submit" class="btn">Sign in</button></p>
+</form>

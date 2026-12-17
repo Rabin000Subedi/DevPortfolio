@@ -1,0 +1,69 @@
+@model Project
+
+<div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+<div class="field">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" maxlength="120" required />
+    <span asp-validation-for="Title" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Summary"></label>
+    <input asp-for="Summary" maxlength="300" required />
+    <p class="hint">One sentence for the project list.</p>
+    <span asp-validation-for="Summary" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" rows="9" required></textarea>
+    <p class="hint">What it does and how you built it. Leave a blank line between paragraphs.</p>
+    <span asp-validation-for="Description" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="TechStack"></label>
+    <input asp-for="TechStack" maxlength="300" required placeholder="C#, ASP.NET Core MVC, EF Core, MySQL" />
+    <p class="hint">Separate technologies with commas.</p>
+    <span asp-validation-for="TechStack" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Category"></label>
+    <input asp-for="Category" maxlength="60" required list="category-list" />
+    <datalist id="category-list">
+        @foreach (var name in (ViewData["Categories"] as List<string>) ?? new List<string>())
+        {
+            <option value="@name"></option>
+        }
+    </datalist>
+    <p class="hint">Reuse an existing category to keep the filter tidy.</p>
+    <span asp-validation-for="Category" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="GitHubUrl"></label>
+    <input asp-for="GitHubUrl" type="url" maxlength="300" placeholder="https://github.com/..." />
+    <span asp-validation-for="GitHubUrl" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="LiveDemoUrl"></label>
+    <input asp-for="LiveDemoUrl" type="url" maxlength="300" placeholder="https://..." />
+    <span asp-validation-for="LiveDemoUrl" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="HighlightNotes"></label>
+    <textarea asp-for="HighlightNotes" rows="5"></textarea>
+    <p class="hint">What you learned or decided. One takeaway per line.</p>
+    <span asp-validation-for="HighlightNotes" class="field-error"></span>
+</div>
+
+<div class="field field-short">
+    <label asp-for="DisplayOrder"></label>
+    <input asp-for="DisplayOrder" />
+    <p class="hint">Lower numbers appear first.</p>
+    <span asp-validation-for="DisplayOrder" class="field-error"></span>
+</div>
